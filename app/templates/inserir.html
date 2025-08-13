@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section>
+    <form action="{% url 'inserir' %}" method="POST">
+        {% csrf_token %}
+        <hr>
+        <h2>Título:</h2>
+        <input type="text", name="titulo">
+        <h2>Autor:</h2>
+        <input type="text", name="autor">
+        <h2>Ano de Publicação:</h2>
+        <input type="text", name="ano">
+        <hr>
+        <button type="submit">Salvar</button>
+
+    </form>
+</section>
+
+{% endblock %}

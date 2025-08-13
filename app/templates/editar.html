@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section>
+    <form action="{% url 'editar' pao.id %}" method="post">
+        {% csrf_token %}
+        <hr>
+        <h2>Título:</h2>
+        <input type="text" id="titulo" name="titulo" value="{{pao.titulo}}">
+        <h2>Autor:</h2>
+        <input type="text" id="autor" name="autor" value="{{pao.autor}}">
+        <h2>Ano de Publicação:</h2>
+        <input type="text" id="ano" name="ano" value="{{pao.ano}}">
+        <hr>
+        <button type="submit">Salvar</button>
+    </form>
+</section>
+
+{% endblock %}

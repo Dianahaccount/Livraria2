@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section>
+    {% for i in ricota %}
+        <hr>
+        <h2>Título: {{i.titulo}}</h2>
+        <h2>Autor: {{i.autor}}</h2>
+        <h2>Ano de Publicação: {{i.ano}} </h2>
+        <a href="{% url 'editar' i.id %}">Editar</a>
+        <a href="{% url 'deletar' i.id %}">Deletar</a>
+        <hr>
+    {% endfor%}
+</section>
+
+{% endblock %}
